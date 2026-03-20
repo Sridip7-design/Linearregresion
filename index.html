@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Linear Regression Love Story 💔</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+        color: white;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        text-align: center;
+        padding: 30px;
+        font-size: 28px;
+        background: #ff4757;
+    }
+    section {
+        padding: 20px;
+        margin: 20px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.05);
+        box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    table, th, td {
+        border: 1px solid white;
+    }
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+    .highlight {
+        color: #ff6b81;
+        font-weight: bold;
+    }
+    .card {
+        margin: 10px 0;
+        padding: 15px;
+        border-left: 5px solid #ff4757;
+        background: rgba(0,0,0,0.3);
+    }
+    .code {
+        background: black;
+        padding: 15px;
+        overflow-x: auto;
+        border-radius: 10px;
+    }
+    canvas {
+        background: white;
+        border-radius: 10px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+💔 Linear Regression using Dating + Breakup Story
+</header>
+
+<section>
+<h2>💔 Story: Love Life Prediction Machine</h2>
+<p>You want to predict:</p>
+<p>👉 <b>How long your relationship will last (Y)</b></p>
+<p>👉 based on <b>How much effort you give (X)</b></p>
+</section>
+
+<section>
+<h2>📊 Data You Collected</h2>
+<table>
+<tr><th>Effort (X)</th><th>Relationship Days (Y)</th></tr>
+<tr><td>1</td><td>5</td></tr>
+<tr><td>2</td><td>10</td></tr>
+<tr><td>3</td><td>15</td></tr>
+<tr><td>4</td><td>20</td></tr>
+</table>
+<p>👉 Pattern: More effort → longer relationship</p>
+</section>
+
+<section>
+<h2>🧠 What Linear Regression Does</h2>
+<p>It tries to find a <span class="highlight">straight line</span> that explains your love life.</p>
+<p>👉 “Kitna effort doge → kitne din relation chalega”</p>
+</section>
+
+<section>
+<h2>📈 The Main Formula</h2>
+<p class="highlight">y = mx + b</p>
+</section>
+
+<section>
+<h2>🧾 Meaning in Your Love Life</h2>
+<ul>
+<li>y = relationship duration 💔</li>
+<li>x = effort</li>
+<li>m = effect of effort</li>
+<li>b = base survival time 😭</li>
+</ul>
+</section>
+
+<section>
+<h2>🔥 Example Model</h2>
+<p class="highlight">y = 5x + 0</p>
+<p>Effort = 2 → 10 days</p>
+<p>Effort = 5 → 25 days</p>
+</section>
+
+<section>
+<h2>😵 Reality Check (Error)</h2>
+<p>Predicted = 15 days</p>
+<p>Actual = 12 days</p>
+<p class="highlight">Error = -3</p>
+</section>
+
+<section>
+<h2>🎯 Goal</h2>
+<p>Minimize error using:</p>
+<p class="highlight">MSE = average of squared errors</p>
+</section>
+
+<section>
+<h2>⚙️ How Model Learns</h2>
+<ul>
+<li>Start random</li>
+<li>Check error</li>
+<li>Adjust m & b</li>
+<li>Repeat</li>
+</ul>
+<p>👉 Gradient Descent</p>
+</section>
+
+<section>
+<h2>😎 Real Insight</h2>
+
+<div class="card">High slope → small effort, big result 🍀</div>
+<div class="card">Low slope → no result 💀</div>
+<div class="card">Negative slope → toxic relationship 💔</div>
+
+</section>
+
+<section>
+<h2>🔥 Multiple Factors</h2>
+<p class="highlight">y = b₀ + b₁x₁ + b₂x₂ + ...</p>
+<ul>
+<li>Effort</li>
+<li>Money 💰</li>
+<li>Looks 😎</li>
+<li>Time ⏰</li>
+</ul>
+</section>
+
+<section>
+<h2>⚠️ Problems</h2>
+<div class="card">Overfitting → only works on your ex 😭</div>
+<div class="card">Underfitting → useless model 💀</div>
+</section>
+
+<section>
+<h2>📊 Animated Graph</h2>
+<canvas id="graph" width="400" height="300"></canvas>
+</section>
+
+<section>
+<h2>🧑‍💻 Python Code</h2>
+<div class="code">
+<pre>
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([1, 2, 3, 4]).reshape(-1, 1)
+y = np.array([5, 10, 15, 20])
+
+model = LinearRegression()
+model.fit(X, y)
+
+print(model.coef_, model.intercept_)
+print(model.predict([[6]]))
+</pre>
+</div>
+</section>
+
+<script>
+const canvas = document.getElementById("graph");
+const ctx = canvas.getContext("2d");
+
+// Draw points
+let points = [
+    {x:50, y:250},
+    {x:100, y:200},
+    {x:150, y:150},
+    {x:200, y:100}
+];
+
+points.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, 2*Math.PI);
+    ctx.fillStyle = "red";
+    ctx.fill();
+});
+
+// Draw line animation
+let x = 0;
+function drawLine() {
+    ctx.clearRect(0,0,400,300);
+
+    // redraw points
+    points.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, 2*Math.PI);
+        ctx.fillStyle = "red";
+        ctx.fill();
+    });
+
+    ctx.beginPath();
+    ctx.moveTo(50,250);
+    ctx.lineTo(50 + x, 250 - x);
+    ctx.strokeStyle = "blue";
+    ctx.stroke();
+
+    x += 2;
+    if(x < 200) requestAnimationFrame(drawLine);
+}
+
+drawLine();
+</script>
+
+</body>
+</html>
